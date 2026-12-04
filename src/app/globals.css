@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Brand tokens — placeholder palette until the logo is supplied (requirements §9.2).
+   Swap these values to re-theme the entire site. */
+@theme {
+  --color-brand-50: #eef8f6;
+  --color-brand-100: #d5eee9;
+  --color-brand-200: #aedcd3;
+  --color-brand-300: #7dc3b7;
+  --color-brand-400: #4fa597;
+  --color-brand-500: #318a7c;
+  --color-brand-600: #236f64;
+  --color-brand-700: #1e5a52;
+  --color-brand-800: #1b4843;
+  --color-brand-900: #183c38;
+  --color-brand-950: #0a2321;
+  --color-accent-400: #f2b563;
+  --color-accent-500: #e99a3a;
+  --color-ink: #102624;
+  --color-muted: #52635f;
+  --color-surface: #f7f9f8;
+  --color-line: #e2e8e6;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(16 38 36 / 0.04), 0 8px 24px -12px rgb(16 38 36 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(16 38 36 / 0.05), 0 24px 48px -20px rgb(16 38 36 / 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 1.0625rem; /* 17px — comfortable for older readers */
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Section reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+.step-in { animation: step-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.draw { stroke-dasharray: 48; stroke-dashoffset: 48; animation: draw 0.5s 0.3s ease-out forwards; }
+
+.grain {
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgb(79 165 151 / 0.28), transparent 60%),
+    radial-gradient(800px 400px at -10% 110%, rgb(242 181 99 / 0.18), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

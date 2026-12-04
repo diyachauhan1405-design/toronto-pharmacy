@@ -1,0 +1,21 @@
+# Acceptance testing (Requirements §12) — use dummy patient data only
+
+- [ ] Navigation, header mega-menu, mobile menu, footer links, 404 page
+- [ ] Every service page shows correct info; every questionnaire opens from its service
+- [ ] Conditional questions appear/disappear; hidden answers are not submitted
+- [ ] Eligibility stop message (e.g. "unwell today = Yes") blocks continuing
+- [ ] Required-field, email, phone, DOB, health-card validation messages
+- [ ] Non-appointment services submit without a slot step
+- [ ] Sheets: submission row + one response row per question, linked by Submission ID
+- [ ] Booking confirmed only after Sheet row **and** Calendar event exist
+- [ ] **12.1 Cross-service test:** two devices, two different appointment services, same date/time, confirm together → exactly one succeeds; the other sees *"The selected appointment slot is no longer available…"* and keeps its answers
+- [ ] Overlaps: 30-min consult at 14:30 blocks 14:15 / 14:30 / 14:45 15-min slots
+- [ ] **12.2 Calendar test:** create a Busy event 12:00–14:00 → overlapping slots unavailable; a *Free* event does not block
+- [ ] Holidays / Blocked Dates rows remove slots
+- [ ] Cancel + reschedule via Pharmacy Tools keep Sheet & Calendar in sync and free the old slot
+- [ ] Double-click / retry on Confirm creates only one booking & one event (idempotency)
+- [ ] Times correct in Toronto time from a browser set to another time zone; check a DST-change date (Mar 8 / Nov 1 2026)
+- [ ] Mobile (iOS Safari, Android Chrome), tablet, desktop; Chrome/Safari/Firefox/Edge
+- [ ] Keyboard-only flow, screen-reader labels, reduced-motion
+- [ ] Lighthouse: performance, SEO (titles, descriptions, sitemap.xml, robots.txt, JSON-LD), accessibility
+- [ ] No patient data in URLs, localStorage/sessionStorage, or System Logs
